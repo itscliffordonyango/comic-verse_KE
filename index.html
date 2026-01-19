@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComicVerse Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #000; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #333; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<!-- 
+  SIMULATION OF FLASK/JINJA2 DATA INJECTION 
+  In production, Flask would render this:
+  <script>
+    window.FLASK_DATA = {
+      email: "{{ email }}",
+      comics: {{ comics | tojson }}
+    };
+  </script>
+-->
+<script>
+  window.FLASK_DATA = {
+    email: "hero@comicverse.com",
+    comics: [
+        {"title": "Spider-Man: Web of Shadows", "author": "Stan Lee", "image": "https://picsum.photos/seed/spidey/400/600"},
+        {"title": "Batman: The Long Halloween", "author": "Jeph Loeb", "image": "https://picsum.photos/seed/batman/400/600"},
+        {"title": "Superman: Red Son", "author": "Mark Millar", "image": "https://picsum.photos/seed/supes/400/600"},
+        {"title": "X-Men: Dark Phoenix", "author": "Chris Claremont", "image": "https://picsum.photos/seed/xmen/400/600"},
+        {"title": "Watchmen", "author": "Alan Moore", "image": "https://picsum.photos/seed/watchmen/400/600"},
+        {"title": "Saga Vol. 1", "author": "Brian K. Vaughan", "image": "https://picsum.photos/seed/saga/400/600"}
+    ]
+  };
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 font-sans antialiased text-gray-900 transition-colors duration-300 dark:bg-gray-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
